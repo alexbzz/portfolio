@@ -6,8 +6,15 @@ updates:
     # Laisse le temps de repérer une version piégée (ne retarde pas les correctifs de sécurité)
     cooldown: { default-days: 7 }
     groups:
+      # Ces deux paquets doivent toujours avoir la même version
+      next:
+        patterns: [next, eslint-config-next]
       mineures:
         update-types: [minor, patch]
+    ignore:
+      # Suit la version de Node de l'image Docker
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
@@ -15,3 +22,7 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Node 24 est une version à support long : le changement se fait à la main
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
