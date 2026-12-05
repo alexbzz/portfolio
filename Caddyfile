@@ -1,0 +1,29 @@
+{
+	auto_https off
+}
+
+# Site public : lecture seule, sans administration
+:80 {
+	encode gzip
+	header -Server
+
+	@interdit path /admin /admin/*
+	respond @interdit 404
+
+	# Connexion et modifications passent par POST : rien de tel n'est accepté ici
+	@ecriture not method GET HEAD
+	respond @ecriture 405
+
+	reverse_proxy app:3000 {
+		header_up -X-Admin-Gateway
+	}
+}
+
+# Administration : ce port n'est ouvert que sur le localhost de la VM (docker-compose.yml).
+# On l'atteint par un tunnel SSH, à travers le VPN.
+:8081 {
+	header -Server
+	reverse_proxy app:3000 {
+		header_up X-Admin-Gateway vpn
+	}
+}

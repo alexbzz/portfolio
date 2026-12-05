@@ -1,0 +1,26 @@
+{
+  "name": "Alexandre Bozzi",
+  "role": "Étudiant en B3 cybersécurité",
+  "tagline": "Bienvenue sur mon blog. Je suis étudiant en B3 cybersécurité, et vous pouvez retrouver ici mes projets, mes articles et mon CV.",
+  "banner": {
+    "text": "Je recherche une alternance en cybersécurité ou en infrastructure.",
+    "href": ""
+  },
+  "email": "alexandre.bozzi.et@gmail.com",
+  "links": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/alexbzz"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/alexandre-bozzi-46364a332/"
+    }
+  ],
+  "skills": [],
+  "projects": [],
+  "cv": {
+    "education": [],
+    "experience": []
+  }
+}
