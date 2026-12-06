@@ -1,11 +1,32 @@
 {
-	auto_https off
+	auto_https off # HTTPS géré par Cloudflare, le tunnel arrive ici en HTTP interne
+
+	# Le site public est joint par cloudflared, sur le réseau Docker privé : on lit l'adresse
+	# du visiteur dans l'en-tête de Cloudflare, pour les journaux.
+	servers :80 {
+		trusted_proxies static private_ranges
+		client_ip_headers Cf-Connecting-Ip
+	}
 }
 
 # Site public : lecture seule, sans administration
 :80 {
 	encode gzip
 	header -Server
+	header -Via # ajouté par reverse_proxy après header_down : seule une suppression différée l'enlève
+
+	# Journal des visites, lu par l'agent Wazuh de la VM (dossier logs/, docker-compose.yml)
+	log {
+		output file /var/log/caddy/acces.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+		format json
+	}
+
+	# Seuls les noms de SITE_HOST sont servis (docker-compose.yml) : tout autre Host est coupé sans réponse
+	@autre_hote not host {$SITE_HOST}
+	abort @autre_hote
 
 	@interdit path /admin /admin/*
 	respond @interdit 404

@@ -2,6 +2,11 @@
 
 Dev local : `npm ci && npm run dev`, puis http://localhost:3000
 Conteneurs : `docker compose up -d --build`, puis http://localhost:8080
+Sur un serveur, indique dans `.env` le nom ou l'adresse du site (`SITE_HOST`, voir `.env.example`) : Caddy coupe toute requête adressée à un autre nom.
+
+En production, le site est publié par un tunnel Cloudflare : `TUNNEL_TOKEN` et `COMPOSE_PROFILES=tunnel` dans `.env`.
+Dans Cloudflare, le nom public du tunnel pointe vers `http://caddy:80`. Le pare-feu doit laisser sortir la VM sur le port 7844 (TCP et UDP).
+Le journal des visites est écrit dans `logs/acces.log`.
 
 Garde `package-lock.json` dans le dépôt (le Dockerfile utilise `npm ci`).
 
