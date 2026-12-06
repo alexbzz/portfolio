@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Picture } from "@/components/picture";
-import { getSite, getPosts, fmtDate } from "@/lib/content";
+import { getSite, getPosts, fmtDate, paragraphs } from "@/lib/content";
 
 export default function Home() {
   const site = getSite();
@@ -28,7 +28,7 @@ export default function Home() {
             {projects.map((p) => (
               <li key={p.title}>
                 <h3>{p.title}</h3>
-                <p>{p.summary}</p>
+                <p>{paragraphs(p.summary)[0]}</p>
               </li>
             ))}
           </ul>

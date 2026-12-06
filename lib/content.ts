@@ -90,3 +90,8 @@ export function fmtDate(d: string): string {
     ? ""
     : date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
+
+// Texte saisi dans l'admin : une ligne vide sépare deux paragraphes.
+export function paragraphs(text: string): string[] {
+  return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}

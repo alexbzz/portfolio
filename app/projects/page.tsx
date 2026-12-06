@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Picture } from "@/components/picture";
-import { getSite } from "@/lib/content";
+import { getSite, paragraphs } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Projets" };
 
@@ -15,9 +15,15 @@ export default function Projects() {
           <p className="aside">{p.status}</p>
           <div>
             <h2>{p.title}</h2>
-            <p>{p.summary}</p>
+            {paragraphs(p.summary).map((text, i) => <p key={i}>{text}</p>)}
             {p.tags.length > 0 && <p className="aside">{p.tags.join(", ")}</p>}
-            {p.image && <Picture src={p.image} alt={p.imageAlt} />}
+            {p.image && (
+              // La légende décrit l'image pour tout le monde : alt vide pour ne pas la faire lire deux fois.
+              <figure>
+                <Picture src={p.image} alt={p.imageAlt ? "" : p.title} />
+                {p.imageAlt && <figcaption>{p.imageAlt}</figcaption>}
+              </figure>
+            )}
           </div>
         </article>
       ))}

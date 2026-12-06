@@ -14,10 +14,10 @@ const FIELDS = {
   projects: [
     { key: "title", label: "Titre" },
     { key: "status", label: "Statut" },
-    { key: "summary", label: "Description", kind: "long" },
+    { key: "summary", label: "Description (une ligne vide entre deux paragraphes ; l'accueil affiche le premier)", kind: "long" },
     { key: "tags", label: "Technologies, séparées par des virgules" },
     { key: "image", label: "Image (JPEG, PNG ou WebP, 8 Mo maximum)", kind: "image" },
-    { key: "imageAlt", label: "Description de l'image, pour les lecteurs d'écran" },
+    { key: "imageAlt", label: "Légende de l'image, affichée sous l'image et lue par les lecteurs d'écran" },
     { key: "featured", label: "Afficher sur l'accueil", kind: "check" },
   ],
   skills: [{ key: "group", label: "Groupe" }, { key: "items", label: "Compétences, séparées par des virgules" }],
@@ -57,7 +57,7 @@ function Items({ title, add, fields, items, onChange }: {
                 <label key={f.key}>
                   {f.label}
                   {f.kind === "long"
-                    ? <textarea rows={3} value={String(item[f.key])} onChange={(e) => edit(i, f.key, e.target.value)} />
+                    ? <textarea rows={6} value={String(item[f.key])} onChange={(e) => edit(i, f.key, e.target.value)} />
                     : <input value={String(item[f.key])} onChange={(e) => edit(i, f.key, e.target.value)} />}
                 </label>
               ),
