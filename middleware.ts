@@ -26,4 +26,5 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: "/((?!_next/static).*)" };
+// cv.pdf a sa propre CSP (app/cv.pdf/route.ts) : celle des pages gênerait le lecteur PDF du navigateur.
+export const config = { matcher: "/((?!_next/static|cv\\.pdf).*)" };

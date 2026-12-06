@@ -17,6 +17,8 @@ COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/content ./content
+# pdftoppm convertit les pages du CV en images à l'envoi (lib/cv.ts)
+RUN apk add --no-cache poppler-utils
 # Le serveur n'a besoin que de node : npm et yarn sont retirés de l'image finale
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn* /opt/yarn*
 USER node
